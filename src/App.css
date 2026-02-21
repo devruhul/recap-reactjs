@@ -9,7 +9,26 @@
   color: red;
   border: 2px solid red;
   padding: 5px;
-  border-radius:  5px;
+  border-radius: 5px;
   /* round corner */
   border-radius: 50px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.card-design {
+  border: 3px solid black;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.todo-input {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
 }

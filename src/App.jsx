@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 
 function App() {
@@ -19,31 +20,85 @@ function App() {
   return (
     <>
       <h1>Welcome to react practice with vite</h1>
-      <p>{person.name}</p> 
-      <Friends></Friends>
+      {/* <Friends></Friends>
       <Hobby></Hobby>
       <Developer name="karim" tech="react"></Developer>
       <Developer name="rahim" tech="vue"></Developer>
       <Device name={device.name[0]} price={device.price}></Device>
       <Device name={device.name[1]} price={device.price}></Device>
-      <Device name={device.name[2]} price={device.price}></Device>
-      <TodoList name={todo.name[0]} status={todo.status[0]} priority={todo.priority[0]}></TodoList>
-      <TodoList name={todo.name[1]} status={todo.status[1]} priority={todo.priority[1]}></TodoList>
-      <TodoList name={todo.name[2]} status={todo.status[2]} priority={todo.priority[2]}></TodoList>
+      <Device name={device.name[2]} price={device.price}></Device> */}
+      <TodoList></TodoList>
     </>
   );
 }
 
-function TodoList({name, status, priority}) {
-      return (
-        <>
-          <h2>
-            my todo list is {name} and status is {status} and priority is{" "}
-            {priority}
-          </h2>
-          <h3>{name}</h3>
-        </>
-      );
+function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [statusValue, setStatus] = useState("");
+  const [priorityValue, setPriority] = useState("");
+  const [nameValue, setName] = useState("");
+  const handleTodo = () => {
+    const newTodo = {
+      name: nameValue,
+      status: statusValue,
+      priority: priorityValue,
+    };
+    setTodos([...todos, newTodo]);
+    setName("");
+    setStatus("");
+    setPriority("");
+  };
+  return (
+    <>
+      <h2>Todo List</h2>
+      <div className="todo-input">
+        <input
+          type="text"
+          placeholder="Type your name"
+          value={nameValue}
+          onChange={(e) => setName(e.target.value)}
+        />
+        {/* Status select */}
+        <select value={statusValue} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">Select status</option>
+          <option value="completed">Completed</option>
+          <option value="not started">Not Started</option>
+        </select>
+
+        {/* Priority select */}
+        <select
+          value={priorityValue}
+          onChange={(e) => setPriority(e.target.value)}
+        >
+          <option value="">Select priority</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button
+          style={{
+            backgroundColor: "blue",
+            color: "white",
+            padding: "10px",
+            borderRadius: "5px",
+          }}
+          onClick={handleTodo}
+          type="button"
+        >
+          add todo
+        </button>
+      </div>
+      <div className="card-container">
+        {todos.map((todo, index) => (
+          <h4 className="card-design" key={index}>
+            <p>Name: {todo.name}</p>
+            <p>Status: {todo.status}</p>
+            <p>Priority: {todo.priority}</p>
+          </h4>
+        ))}
+      </div>
+    </>
+  );
 }
 
 function Device({ name, price }) {
