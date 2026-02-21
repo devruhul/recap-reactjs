@@ -1,0 +1,15 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.hobby {
+  color: red;
+  border: 2px solid red;
+  padding: 5px;
+  border-radius:  5px;
+  /* round corner */
+  border-radius: 50px;
+}
