@@ -1,8 +1,11 @@
 import { useState } from "react";
 import "./App.css";
 import Food from "./Food";
+import Friends from "./Friends";
+import Friend from "./Friend";
 
 function App() {
+
   const person = {
     name: "ruhul",
   };
@@ -21,8 +24,10 @@ function App() {
   return (
     <>
       <h1>Welcome to react practice with vite</h1>
-      <Food foodName="pasta " time={30} calories={100} done={true} />
-      {/* <Friends></Friends>
+
+      {/* <Food foodName="pasta " time={30} calories={100} done={true} /> */}
+      <Friends></Friends>
+      {/* 
       <Hobby></Hobby>
       <Developer name="karim" tech="react"></Developer>
       <Developer name="rahim" tech="vue"></Developer>
@@ -111,10 +116,10 @@ function Device({ name, price }) {
   );
 }
 
-function Friends() {
-  const name = ["karim", " hadi"];
-  return <h2>hi i am friends {name[0]}</h2>;
-}
+// function Friends() {
+//   const name = ["karim", " hadi"];
+//   return <h2>hi i am friends {name[0]}</h2>;
+// }
 
 function Hobby() {
   const hobby = ["cricket", "football", "coding"];
