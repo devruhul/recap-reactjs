@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import Food from "./Food";
 
 function App() {
   const person = {
@@ -20,6 +21,7 @@ function App() {
   return (
     <>
       <h1>Welcome to react practice with vite</h1>
+      <Food foodName="pasta " time={30} calories={100} done={true} />
       {/* <Friends></Friends>
       <Hobby></Hobby>
       <Developer name="karim" tech="react"></Developer>
